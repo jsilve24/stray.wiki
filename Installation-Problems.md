@@ -23,7 +23,7 @@ Whether or not this step is done, stray can be installed by following OS specifi
 
 ## Mac OS
 * Install Xcode Command Line Tools
-* Make sure you have your makevars file set up to allow OpenMP (instructions [here](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/))
+* Make sure you are are set up for OpenMP (instructions [here](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/))
 * Install *stray* using devtools (see below)
 
 ## Linux
