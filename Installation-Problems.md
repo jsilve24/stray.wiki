@@ -25,6 +25,12 @@ Whether or not this step is done, stray can be installed by following OS specifi
 * Install Xcode Command Line Tools
 * Install *stray* using devtools (see below)
 
+## Linux
+* Use GCC version >= 7.3.0 (we know this works, earlier versions may as well, _4.9.3 seems to not work correctly - more details on this to come_)
+* Install Stray via Devtools (see below)
+
+## Windows
+* Hang tight, we will get back to you. 
 
 ## Install Stray via Devtools
 ``` r
