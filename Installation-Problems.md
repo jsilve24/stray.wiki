@@ -23,6 +23,7 @@ Whether or not this step is done, stray can be installed by following OS specifi
 
 ## Mac OS
 * Install Xcode Command Line Tools
+* Make sure you have your makevars file set up to allow OpenMP (instructions [here](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/))
 * Install *stray* using devtools (see below)
 
 ## Linux
@@ -32,7 +33,7 @@ Whether or not this step is done, stray can be installed by following OS specifi
 ## Windows
 * Hang tight, we will get back to you. 
 
-## Install Stray via Devtools
+## Install Stray via devtools
 ``` r
 devtools::install_github("jsilve24/stray", build_vignettes=TRUE)
 ```
