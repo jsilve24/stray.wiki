@@ -1,7 +1,27 @@
 We are still just learning best practices for installing *stray* on various systems. If you encounter an error not discussed below please open a new issue (listing your OS, c++ compiler versions). User feedback is very helpful for us in improving *stray*. 
 
-## Installation Guidelines
-While not strictly necessary, we recommend you edit the default Makevars (on Unix systems) located at `~/.R/Makevars` to include the following line
+There are four levels of installation depending on how much work users want to put into accelerating *stray*. Levels 2-4 can be done in any order as long as they precede level 1. 
+
+## Level 1: Minimal Work
+Install Stray via devtools, without any forethought. 
+_(On Mac OS X, if you haven't before, you need to install XCode Command Line Tools)_
+``` r
+devtools::install_github("jsilve24/stray", build_vignettes=TRUE)
+```
+Or to download the development version
+``` r
+devtools::install_github("jsilve24/stray", ref="develop", build_vignettes=TRUE)
+```
+If your on linux, this will already be pretty fast as parallelization via OpenMP is likely auto-configured. 
+
+_Note_: We are currently working on making the default installation work on Windows. We will be back shortly with solutions. 
+
+### Compiler Requirements
+Still working these out, we have figured out that gcc 4.9.3 seems to have trouble (things compile but you don't get the right answer... which is obviously bad). Up to date clang on OS X or gcc >= 5.3.0 seem to work without difficulties. 
+
+
+## Level 2: Enable Compiler Vectorization
+Prior to installation (e.g., before running 'Level 1' above), we recommend you edit the default compiler options (on Unix systems located at `~/.R/Makevars`) to include the following line
 ```
 CXXFLAGS = -O3 -march=native
 CXX11FLAGS= -03 -march=native
@@ -18,27 +38,11 @@ cat("\nCXXFLAGS=-03 -march=native",
       "CXX11FLAGS=-03 -march=native",
       file = M, sep = "\n", append = TRUE)
 ```
+## Level 3: Enable OpenMP Parallelization (Mac OS X Only)
 
-Whether or not this step is done, stray can be installed by following OS specific instructions below. 
+Unfortunately, Mac OS X does not come with OpenMP support for the default Apple compiler. However, there is a great blog post about setting up your machine to enable OpenMP [HERE](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/). 
 
-## Mac OS
-* Install Xcode Command Line Tools
-* Make sure you are are set up for OpenMP (instructions [here](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/))
-* Install *stray* using devtools (see below)
+## Level 4: Enable Intel MKL 
+For those looking for extreme speed (without sacrificing accuracy), we have enabled the Eigen MKL linkages in the code via the compiler flag `-DSTRAY_USE_MKL`. Moreover, this flag even enables some hand-coded calls to MKL routines that really give the code a boost. 
 
-## Linux
-* Use GCC version >= 7.3.0 (we know this works, earlier versions may as well, _4.9.3 seems to not work correctly - more details on this to come_)
-* Install Stray via Devtools (see below)
-
-## Windows
-* Hang tight, we will get back to you. 
-
-## Install Stray via devtools
-``` r
-devtools::install_github("jsilve24/stray", build_vignettes=TRUE)
-```
-Or to download the development version
-
-``` r
-devtools::install_github("jsilve24/stray", ref="develop", build_vignettes=TRUE)
-```
+Currently, this option is for advanced users only. It requires you to download the package source, modify the file `src/Makevars.in` with the path to MKL, and the compile. In case it helps, the `src/Makevars.in` file has a commented out version of how the file looks on my machine with MKL set up. 
