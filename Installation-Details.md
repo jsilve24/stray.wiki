@@ -24,7 +24,7 @@ Still working these out, we have figured out that gcc 4.9.3 seems to have troubl
 Prior to installation (e.g., before running 'Level 1' above), we recommend you edit the default compiler options (on Unix systems located at `~/.R/Makevars`) to include the following line
 ```
 CXXFLAGS = -O3 -march=native
-CXX11FLAGS= -03 -march=native
+CXX11FLAGS= -O3 -march=native
 ```
 this will enable full compiler optimization and vectorization. 
 
