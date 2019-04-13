@@ -46,6 +46,8 @@ cat("\nCXXFLAGS=-03 -march=native",
 
 Unfortunately, Mac OS X does not come with OpenMP support for the default Apple compiler. However, there is a great blog post about setting up your machine to enable OpenMP [HERE](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/). 
 
+Once installed, you can check that OpenMP parallelization is enabled by running `stray::compiled_with_openmp()` which will return `TRUE` if OpenMP is enabled. 
+
 ## Level 4: Enable Intel MKL 
 For those looking for extreme speed (without sacrificing accuracy), we have enabled the Eigen MKL linkages in the code via the compiler flag `-DSTRAY_USE_MKL`. Moreover, this flag even enables some hand-coded calls to MKL routines that really give the code a boost. 
 
