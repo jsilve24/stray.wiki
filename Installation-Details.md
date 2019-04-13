@@ -6,15 +6,19 @@ There are four levels of installation depending on how much work users want to p
 Install Stray via devtools, without any forethought. 
 _(On Mac OS X, if you haven't before, you need to install XCode Command Line Tools)_
 ``` r
-devtools::install_github("jsilve24/stray", build_vignettes=TRUE)
+devtools::install_github("jsilve24/stray")
 ```
 Or to download the development version
 ``` r
-devtools::install_github("jsilve24/stray", ref="develop", build_vignettes=TRUE)
+devtools::install_github("jsilve24/stray", ref="develop")
 ```
 If your on linux, this will already be pretty fast as parallelization via OpenMP is likely auto-configured. 
 
-_Note_: We are currently working on making the default installation work on Windows. We will be back shortly with solutions. 
+A few notes: 
+* We are currently experiencing difficulties with installation on Windows machines. We will be back shortly with solutions. 
+* Vignettes are prebuilt on the [*stray* webpage](https://jsilve24.github.io/stray/). If you 
+want vignettes to build locally during package installation you must also pass the `build=TRUE` and `build_opts = c("--no-resave-data", "--no-manual")` options to `install_github`. 
+
 
 ### Compiler Requirements
 Still working these out, we have figured out that gcc 4.9.3 seems to have trouble (things compile but you don't get the right answer... which is obviously bad). Up to date clang on OS X or gcc >= 5.3.0 seem to work without difficulties. 
