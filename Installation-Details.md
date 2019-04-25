@@ -20,7 +20,7 @@ devtools::install_github("jsilve24/stray", ref="develop")
 * Linux: Should work well without any prep.  
 
 ### Compiler Requirements
-Still working these out, we have figured out that gcc 4.9.3 seems to have trouble (things compile but you don't get the right answer... which is obviously bad). Up to date clang on OS X or gcc >= 5.3.0 seem to work without difficulties. 
+Still working these out, we have figured out that gcc 4.9.3 seems to have trouble (things compile but you don't get the right answer... which is obviously bad). Up to date clang on OS X or gcc >= 6.1.0 seem to work without difficulties. 
 
 ### Building Vignettes
 
