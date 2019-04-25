@@ -16,7 +16,7 @@ devtools::install_github("jsilve24/stray", ref="develop")
 ### Platform-Specific Notes 
 
 * Mac OS X: if you haven't before, you need to install XCode Command Line Tools
-* Windows 64-bit: See our [windows specific installation instructions](foo). *Note: We are currently experiencing difficulties with installation on 32-bit Windows machines.*
+* Windows 64-bit: See our [windows specific installation instructions](https://github.com/jsilve24/stray/wiki/Windows-Installation-Instructions). *Note: We are currently experiencing difficulties with installation on 32-bit Windows machines.*
 * Linux: Should work well without any prep.  
 
 ### Compiler Requirements
