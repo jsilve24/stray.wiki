@@ -48,9 +48,26 @@ cat("\nCXXFLAGS=-03 -march=native",
 ```
 ## Level 3: Enable OpenMP Parallelization (Mac OS X Only)
 
-Unfortunately, Mac OS X does not come with OpenMP support for the default Apple compiler. However, there is a great blog post about setting up your machine to enable OpenMP [HERE](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/). 
+[Recent versions of OS X ship with C/C++ compilers missing OpenMP support](https://thecoatlessprofessor.com/programming/openmp-in-r-on-os-x/). One path for enabling OpenMP on Mac OS X
 
-Once installed, you can check that OpenMP parallelization is enabled by running `stray::compiled_with_openmp()` which will return `TRUE` if OpenMP is enabled. 
+1. Install the Homebrew package manager: https://brew.sh/
+
+2. Install libomp and the latest version of llvm (which includes the clang compiler) via:
+
+```
+brew install libomp
+brew install llvm
+```
+
+3. Update the C/C++ compiler paths in your ~/.R/Makevars to point to the newly installed C/C++ compilers:
+
+```
+CC=/usr/local/opt/llvm/bin/clang-8
+CXX=/usr/local/opt/llvm/bin/clang++
+CXX11=/usr/local/opt/llvm/bin/clang++
+```
+
+Note: The locations of these symlinks and the version of clang installed by vary. Check that these paths are reflected in your installed configuration.
 
 ## Level 4: Enable Intel MKL 
 
