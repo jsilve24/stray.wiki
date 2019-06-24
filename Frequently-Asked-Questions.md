@@ -7,7 +7,12 @@ you can change this by adding:
 ```
 fit <- pibble(Y, X, multDirichletBoot=0.5, calcGradHess=FALSE)
 ```
-The parameter `multDirichletBoot` can be any scalar >0 and represents the prior parameters for the Dirichlet (think of it like a pseudo-count; so values >1 are probably not what you want). 
+The parameter `multDirichletBoot` can be any scalar >0 and represents the prior parameters for the Dirichlet (think of it like a pseudo-count; so values >1 are probably not what you want). **Note:** Currently only available on development branch. 
+
+Another option is to just use the MAP estimate without uncertainty quantification. This is probably fine for some people who are using stray just for hypothesis generation:
+```
+fit <- pibble(Y, X, n_samples=0, calcGradHess=FALSE)
+```
 
 Rarely you could have memory problems because you are trying to produce too many posterior samples (`n_samples` is too big for the memory on your computer). There are a number of ways around this but I have yet to really hear of people run into this problem (so I will write up those solutions later). 
  
