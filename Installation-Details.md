@@ -15,7 +15,7 @@ devtools::install_github("jsilve24/stray", ref="develop")
 
 ### Platform-Specific Notes 
 
-* Mac OS X: if you haven't before, you need to install XCode Command Line Tools
+* Mac OS X: if you haven't before, you need to install XCode Command Line Tools. You may also have to modify your ~.R/Makevars file as described [Here](https://thecoatlessprofessor.com/programming/cpp/r-compiler-tools-for-rcpp-on-macos/)
 * Windows: Should work well without any specific prep
 * Linux: Should work well without any prep.  
 
